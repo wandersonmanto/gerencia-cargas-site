@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cadastro de Produtos | Nuvem Atélier</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-lowest": "#ffffff",
+                "secondary": "#555c85",
+                "inverse-primary": "#b2c5ff",
+                "outline-variant": "#c3c6d6",
+                "on-tertiary-fixed": "#0e1d28",
+                "primary-fixed": "#dae2ff",
+                "on-secondary-fixed-variant": "#3d446b",
+                "secondary-container": "#c9cffe",
+                "secondary-fixed-dim": "#bdc4f2",
+                "tertiary": "#34424f",
+                "surface": "#f9f9f9",
+                "on-error-container": "#93000a",
+                "surface-variant": "#e2e2e2",
+                "surface-container": "#eeeeee",
+                "surface-container-highest": "#e2e2e2",
+                "primary-container": "#0050c3",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#dee0ff",
+                "tertiary-fixed": "#d4e4f4",
+                "on-primary-fixed": "#001847",
+                "surface-bright": "#f9f9f9",
+                "on-tertiary-fixed-variant": "#3a4855",
+                "on-secondary": "#ffffff",
+                "on-tertiary-container": "#c1d1e0",
+                "on-primary": "#ffffff",
+                "on-background": "#1a1c1c",
+                "surface-tint": "#1457ca",
+                "surface-dim": "#dadada",
+                "on-surface-variant": "#434653",
+                "error": "#ba1a1a",
+                "inverse-surface": "#2f3131",
+                "surface-container-high": "#e8e8e8",
+                "on-primary-container": "#bdcdff",
+                "on-secondary-container": "#505780",
+                "inverse-on-surface": "#f1f1f1",
+                "on-surface": "#1a1c1c",
+                "error-container": "#ffdad6",
+                "background": "#f9f9f9",
+                "tertiary-container": "#4b5a67",
+                "on-secondary-fixed": "#11183d",
+                "primary-fixed-dim": "#b2c5ff",
+                "on-primary-fixed-variant": "#0040a0",
+                "tertiary-fixed-dim": "#b9c8d8",
+                "surface-container-low": "#f3f3f3",
+                "outline": "#737785",
+                "on-tertiary": "#ffffff",
+                "primary": "#003b93"
+              },
+              fontFamily: {
+                "headline": ["Plus Jakarta Sans"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "1rem", "xl": "1.25rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Left) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#eeeeee] dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-4">
+<h2 class="text-xl font-black text-[#1a1c1c] dark:text-white">Nuvem Atélier</h2>
+<p class="text-xs text-[#1a1c1c]/50 font-medium tracking-wider">DIGITAL ATÉLIER</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 text-[#1a1c1c]/70 dark:text-slate-400 px-4 py-2 hover:bg-[#dae2ff]/20 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<!-- Active State: Produtos (based on task context) -->
+<a class="flex items-center gap-3 text-[#0050C3] font-bold bg-[#dae2ff]/30 rounded-lg px-4 py-2 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-medium">Produtos</span>
+</a>
+<a class="flex items-center gap-3 text-[#1a1c1c]/70 dark:text-slate-400 px-4 py-2 hover:bg-[#dae2ff]/20 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-medium">Importação</span>
+</a>
+<a class="flex items-center gap-3 text-[#1a1c1c]/70 dark:text-slate-400 px-4 py-2 hover:bg-[#dae2ff]/20 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+<span class="font-medium">Promoções</span>
+</a>
+<a class="flex items-center gap-3 text-[#1a1c1c]/70 dark:text-slate-400 px-4 py-2 hover:bg-[#dae2ff]/20 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-medium">Processamento de Dados</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pt-6 flex items-center gap-3 border-t border-outline-variant/10">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Close-up professional headshot of a smiling creative director with a minimalist studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc1WHD5UmWgAwGrfA5PF0EADKnztlShxAI2BT95NswPhldT0CVV_z36Dn0qkrdXVAY-z8DtnvEIiGHGELiBbo2RWXb-cYST9p0GImZyO8P-sUOBzOJLVDaMwerJGgig6FRR1ExBiVxaBdfafBbQ8IwJ1WLXcya2IoKerxEbJRRo2f5atWP7Ef2nqzpbUFOnG-9t6_TrIHkMM_S1nvYskAID1vpq0RFv5gDyVgJMfQ8LcYtLHbD04TfW5ow1TP3Sir0kNsoHmNCKy4"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface leading-tight">Nuvem Atélier</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Digital Atélier</p>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-[#f9f9f9]/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-between items-center px-8 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 font-body placeholder:text-outline/50" placeholder="Buscar SKU ou descrição..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface hover:text-[#003b93] transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border-2 border-surface"></span>
+</button>
+<button class="text-on-surface hover:text-[#003b93] transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-20 pb-12 px-10 min-h-screen">
+<!-- Editorial Header -->
+<div class="mb-10">
+<nav class="flex gap-2 text-xs font-medium text-outline uppercase tracking-widest mb-2">
+<span>Catálogo</span>
+<span>/</span>
+<span class="text-primary">Auditoria de Estoque</span>
+</nav>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight">Cadastro de Produtos</h1>
+<p class="text-on-surface-variant mt-2 max-w-2xl leading-relaxed">
+                Conciliação automática entre estoque físico e catálogo digital. Identifique itens parados no depósito que ainda não foram publicados no seu e-commerce.
+            </p>
+</div>
+<!-- Metric Bento Cards (Tonal Layering) -->
+<div class="grid grid-cols-1 gap-6 mb-10 md:grid-cols-1 max-w-md">
+<div class="bg-surface-container-lowest rounded-lg p-6 flex flex-col justify-between h-40 group hover:bg-primary-fixed/20 transition-all duration-300">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary text-3xl p-2 bg-primary-fixed rounded-xl" data-icon="inventory">inventory</span>
+<span class="text-xs font-bold text-primary bg-primary-fixed px-2 py-1 rounded-full uppercase">Crítico</span>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface-variant mb-1">Itens Não Cadastrados</p>
+<h3 class="text-3xl font-black text-on-surface">142 <span class="text-sm font-normal text-on-surface-variant">unidades</span></h3>
+</div>
+</div>
+</div>
+<!-- Table Filters & Actions -->
+<div class="bg-surface-container-low rounded-t-xl p-6 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="text-sm font-bold text-on-surface uppercase tracking-wider">Filtrar por:</span>
+<button class="flex items-center gap-2 bg-surface-container-lowest text-on-surface px-4 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm" data-icon="sort">sort</span>
+                    Maior Estoque
+                </button>
+<button class="flex items-center gap-2 bg-surface-container-lowest text-on-surface px-4 py-2 rounded-full text-sm font-medium hover:bg-surface-variant transition-colors border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                    Maior Custo
+                </button>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold flex items-center gap-2 text-sm hover:brightness-110 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    Exportar Auditoria
+                </button>
+</div>
+</div>
+<!-- Audit Table (No Border Policy) -->
+<div class="bg-surface-container-lowest rounded-b-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 text-xs font-bold text-on-surface-variant uppercase tracking-widest">
+<th class="px-8 py-5">SKU</th>
+<th class="px-6 py-5">Descrição do Produto (Estoque)</th>
+<th class="px-6 py-5 text-center">QUANTIDADE</th>
+<th class="px-6 py-5">CUSTO UNITÁRIO</th>
+<th class="px-6 py-5">VALOR TOTAL</th>
+<th class="px-8 py-5 text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y-0">
+<!-- Row 1 -->
+<tr class="group hover:bg-primary-fixed/10 transition-colors">
+<td class="px-8 py-5 font-mono text-sm text-primary font-bold">VA-SB-092</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-low overflow-hidden flex-shrink-0">
+<img alt="Blue Shirt" class="w-full h-full object-cover" data-alt="High-end studio shot of a premium navy blue silk shirt draped over an oak wooden furniture piece" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4_Bubeqi0ROTN6LoOlp2rIrDTCi2Ujw70HaA0ZiieXZbOXbgx1evp0GDgc2w0H0vOJ0kBvzAFf_fowIHMyrJ5MFFKlGH2Fi-WHgKa8bamvlGZ7x7vMpldvQdcgRO4euaWg6BqM3oUgWBSJr8xvrn4Qi7mba4IamxXPzunt3J7VDvFoikjOfGKu3osPRxcQ3ibWKZ8kXcTubDvh1NbnvNS266zyiGB8hqY71-uVkHmjDsjvkr2MEQI7Sn5MBHQQSN4tSvYZzhpKh8"/>
+</div>
+<span class="font-medium text-on-surface">Veste Atélier - Camisa Silk Blue Edição Limitada</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-xs font-bold">48 un.</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-medium">R$ 189,00</td>
+<td class="px-6 py-5 font-bold text-on-surface">R$ 9.072,00</td>
+<td class="px-8 py-5 text-right">
+<button class="flex items-center gap-1 ml-auto bg-primary-container/10 text-primary-container hover:bg-primary-container hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                Cadastrar no Site
+                            </button>
+</td>
+</tr>
+<!-- Row 2 (Tonal Shift) -->
+<tr class="bg-surface-container-low group hover:bg-primary-fixed/10 transition-colors">
+<td class="px-8 py-5 font-mono text-sm text-primary font-bold">LI-LG-044</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-low overflow-hidden flex-shrink-0">
+<img alt="Linen Pants" class="w-full h-full object-cover" data-alt="Soft-focus editorial photography of beige linen trousers folded neatly with a branch of dried eucalyptus beside them" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7toNeR4LkOcGnmRs4Bw27e_ynbDkuyT09uKGJTbtAxijX5FUl9h0Etve49zY4B3PlL4vLZT2ImlwgozuW480Wdha3NRVtexrjdPcI1VTVWFPWHmC_p_MD_YENfXFBm0P_cMyWMY1z0WrskLhOSYlCPP5vT5mwpy3dxCB9lxyyC-puC0LYQXvw5g60wT7-2XSetCXt3wTwvwS5JVNMFo32O4qFAmwEm6MA7tgcCb7sbFnFwlOq-wEtsagpxDjO9uqqYXuoxZIykvA"/>
+</div>
+<span class="font-medium text-on-surface">Linho Atélier - Calça Light Grey Casual</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 bg-outline-variant/30 text-on-surface-variant rounded-full text-xs font-bold">32 un.</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-medium">R$ 145,00</td>
+<td class="px-6 py-5 font-bold text-on-surface">R$ 4.640,00</td>
+<td class="px-8 py-5 text-right">
+<button class="flex items-center gap-1 ml-auto bg-primary-container/10 text-primary-container hover:bg-primary-container hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                Cadastrar no Site
+                            </button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="group hover:bg-primary-fixed/10 transition-colors">
+<td class="px-8 py-5 font-mono text-sm text-primary font-bold">AC-GL-102</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-low overflow-hidden flex-shrink-0">
+<img alt="Leather Case" class="w-full h-full object-cover" data-alt="Close-up detail of handcrafted leather accessory with refined stitching on a textured dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5cHRDSnFFxsDkft4o_2k3Cjt2fuhD-aVuEO4Os394NBY7XDJj5end35_WGTJvaSnqKpZOdgNikcFV3x3v6UkSBSg126YorUfyJORGTVHGXvaXimaGXku3ixhgJOGgqEBjk7DTjHzJAjNZViulAowG6gaAUTYSQLhm2UvcvmewvV9s5AJ4c_kevzpjAi4fMrZkh8f8By_mCyvXjRyBS28d_pQCKFMp0JrFah9DaaZF5XAneLVJs1nk0fPXAttmReYxp89BnEHyGlM"/>
+</div>
+<span class="font-medium text-on-surface">Acessório - Case de Couro Minimalist Black</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 bg-outline-variant/30 text-on-surface-variant rounded-full text-xs font-bold">120 un.</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-medium">R$ 35,00</td>
+<td class="px-6 py-5 font-bold text-on-surface">R$ 4.200,00</td>
+<td class="px-8 py-5 text-right">
+<button class="flex items-center gap-1 ml-auto bg-primary-container/10 text-primary-container hover:bg-primary-container hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                Cadastrar no Site
+                            </button>
+</td>
+</tr>
+<!-- Row 4 (Tonal Shift) -->
+<tr class="bg-surface-container-low group hover:bg-primary-fixed/10 transition-colors">
+<td class="px-8 py-5 font-mono text-sm text-primary font-bold">KA-OC-501</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-surface-container-low overflow-hidden flex-shrink-0">
+<img alt="Oat Jacket" class="w-full h-full object-cover" data-alt="High-fashion product photo of a sustainable organic cotton jacket in oatmeal color against a soft beige backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDC2jFeoa9762W8niULv5vShJTs-Ovg5wZBOqSwJ5JbhRl_2uSKjLpZUB1eaLVmvbRRJIKfll18Rw0XxNfMtlxDnHKwqe24YB1wg29PT9FQuTGbuk1vdWRWaZMDFAZLmhsVOfgK-Crd6AMBSLYIFuxDnx_NKwJSS6dWxv6Md-PdDKktFdkp4TZdrHb9PMo-5Ft-7gb87wMH4Kohbgk6iGj2WJMLFTHSa-ICCb6v05ZCl6h3RKcb8klo1hhZD85KfV0F6XwoSXHcy0"/>
+</div>
+<span class="font-medium text-on-surface">Kash Atélier - Jaqueta Organic Cotton</span>
+</div>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-xs font-bold">12 un.</span>
+</td>
+<td class="px-6 py-5 text-on-surface-variant font-medium">R$ 420,00</td>
+<td class="px-6 py-5 font-bold text-on-surface">R$ 5.040,00</td>
+<td class="px-8 py-5 text-right">
+<button class="flex items-center gap-1 ml-auto bg-primary-container/10 text-primary-container hover:bg-primary-container hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                                Cadastrar no Site
+                            </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Status Footer -->
+<div class="mt-6 flex items-center justify-between px-2">
+<p class="text-xs font-medium text-on-surface-variant italic">
+                Última sincronização com depósito central: hoje às 09:42
+            </p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-primary-fixed/30 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-full bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-full text-on-surface-variant text-xs font-bold hover:bg-surface-container-low transition-colors">2</button>
+<button class="w-8 h-8 rounded-full text-on-surface-variant text-xs font-bold hover:bg-surface-container-low transition-colors">3</button>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant hover:bg-primary-fixed/30 transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Contextual Floating Action Button -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-white rounded-full shadow-2xl flex items-center justify-center group hover:scale-110 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="refresh">refresh</span>
+</button>
+</body></html>

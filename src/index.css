@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f9f9f9;
+    color: #1a1c1c;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer components {
+  /* Material Symbols */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+  }
+
+  /* Primary CTA — gradient button */
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-headline font-bold text-white transition-all duration-200;
+    background: linear-gradient(90deg, #003b93, #0050c3);
+    background-size: 200% auto;
+  }
+  .btn-primary:hover {
+    background-position: right center;
+    box-shadow: 0 12px 32px rgba(0, 59, 147, 0.3);
+  }
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-body font-medium text-on-surface bg-surface-container-lowest border border-outline-variant/20 hover:bg-surface-container transition-all duration-200;
+  }
+
+  /* Input field */
+  .input-field {
+    @apply block w-full px-4 py-3.5 bg-surface-container-lowest border border-outline-variant/30 rounded-xl font-body text-on-surface placeholder:text-outline/50 transition-all duration-200;
+    outline: none;
+  }
+  .input-field:focus {
+    border-color: rgba(0, 59, 147, 0.4);
+    box-shadow: 0 0 0 3px rgba(0, 59, 147, 0.1);
+  }
+
+  /* Table row hover */
+  .table-row-hover {
+    @apply hover:bg-primary-fixed/20 transition-colors duration-150 cursor-pointer;
+  }
+
+  /* Badge variants */
+  .badge-critical {
+    @apply px-2.5 py-0.5 bg-error-container text-on-error-container rounded-full text-xs font-bold;
+  }
+  .badge-success {
+    @apply px-2.5 py-0.5 bg-green-100 text-green-700 rounded-full text-xs font-bold;
+  }
+  .badge-warning {
+    @apply px-2.5 py-0.5 bg-amber-100 text-amber-700 rounded-full text-xs font-bold;
+  }
+  .badge-neutral {
+    @apply px-2.5 py-0.5 bg-surface-container text-on-surface-variant rounded-full text-xs font-bold;
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}

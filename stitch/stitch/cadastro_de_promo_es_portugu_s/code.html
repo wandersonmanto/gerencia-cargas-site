@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registro de Promoções - Nuvem Atélier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#b9c8d8",
+              "on-primary-fixed-variant": "#0040a0",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "background": "#f9f9f9",
+              "secondary-fixed-dim": "#bdc4f2",
+              "outline": "#737785",
+              "on-error-container": "#93000a",
+              "inverse-primary": "#b2c5ff",
+              "surface-container": "#eeeeee",
+              "primary": "#003b93",
+              "tertiary-fixed": "#d4e4f4",
+              "surface-variant": "#e2e2e2",
+              "on-surface": "#1a1c1c",
+              "surface-container-highest": "#e2e2e2",
+              "on-tertiary-container": "#c1d1e0",
+              "on-primary-fixed": "#001847",
+              "surface": "#f9f9f9",
+              "secondary-fixed": "#dee0ff",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed": "#0e1d28",
+              "surface-tint": "#1457ca",
+              "on-primary-container": "#bdcdff",
+              "on-surface-variant": "#434653",
+              "tertiary-container": "#4b5a67",
+              "surface-container-low": "#f3f3f3",
+              "surface-dim": "#dadada",
+              "on-error": "#ffffff",
+              "inverse-surface": "#2f3131",
+              "on-tertiary": "#ffffff",
+              "primary-fixed-dim": "#b2c5ff",
+              "secondary": "#555c85",
+              "outline-variant": "#c3c6d6",
+              "primary-container": "#0050c3",
+              "on-tertiary-fixed-variant": "#3a4855",
+              "on-secondary-container": "#505780",
+              "inverse-on-surface": "#f1f1f1",
+              "secondary-container": "#c9cffe",
+              "primary-fixed": "#dae2ff",
+              "on-secondary-fixed": "#11183d",
+              "on-primary": "#ffffff",
+              "on-background": "#1a1c1c",
+              "surface-bright": "#f9f9f9",
+              "tertiary": "#34424f",
+              "on-secondary-fixed-variant": "#3d446b",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.25rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f9f9f9;
+      }
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#ffffff] dark:bg-slate-900 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-[#1a1c1c] dark:text-slate-100 tracking-tighter font-headline">Nuvem Atélier</span>
+<nav class="hidden md:flex items-center space-x-6">
+<a class="text-[#1a1c1c] dark:text-slate-400 opacity-70 font-headline font-bold text-sm tracking-tight hover:bg-[#eeeeee] transition-colors px-3 py-2 rounded-lg" href="#">Painel</a>
+<a class="text-[#1a1c1c] dark:text-slate-400 opacity-70 font-headline font-bold text-sm tracking-tight hover:bg-[#eeeeee] transition-colors px-3 py-2 rounded-lg" href="#">Produtos</a>
+<a class="text-[#0050C3] dark:text-blue-400 font-bold border-b-2 border-[#0050C3] font-headline text-sm tracking-tight px-3 py-2" href="#">Promoções</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container transition-colors rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional user profile headshot portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTxRGH8uYomIYJbaEU5zj4ZCPRgtEQqa1nH9rZYGFvPoulvIR_eOLH8iaebq82lPYIZhY9r-RmWLEn6-qyOncvmxrTpO1Nu4d3VjxPed887glS8zqbl6N37l9D1iMqpVAPjun1m1fNxdO_CSMr5QWEO9BdEe9U67bdBo_ub0zxyt93oYA3leU0fUdrBCpdqr2A87bCh4lQ9shVZFFkyvCNOcj58A1GdE5eAIDv739qxZZwP_bAUJ2qA2lKnArU9LB97Cq02XMDR1g"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-4 space-y-2 bg-[#eeeeee] dark:bg-slate-950 w-64 pt-20 hidden md:flex">
+<div class="px-4 py-6">
+<h2 class="font-headline font-bold text-lg text-[#1a1c1c] dark:text-white">Commerce Engine</h2>
+<p class="text-xs text-on-surface-variant opacity-70">Management Suite</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] transition-all font-medium text-sm rounded-lg hover:bg-[#f9f9f9]/50" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Painel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] transition-all font-medium text-sm rounded-lg hover:bg-[#f9f9f9]/50" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span>Produtos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] transition-all font-medium text-sm rounded-lg hover:bg-[#f9f9f9]/50" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span>Importação</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-800 text-[#0050C3] dark:text-blue-300 rounded-lg shadow-sm font-semibold text-sm" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span>Promoções</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] transition-all font-medium text-sm rounded-lg hover:bg-[#f9f9f9]/50" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Processamento de Dados</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant/20 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary transition-all font-medium text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Suporte</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-error transition-all font-medium text-sm rounded-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Sair</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:pl-64 pt-16 min-h-screen">
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-4xl font-black font-headline tracking-tight text-on-surface">Promoções</h1>
+<p class="text-on-surface-variant mt-2 max-w-lg">Crie e gerencie suas campanhas sazonais e descontos de produtos no ateliê digital.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-3 rounded-full bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-semibold text-sm hover:bg-surface-container-low transition-all">Exportar Relatório</button>
+<button class="px-6 py-3 rounded-full bg-[#0050C3] text-white font-bold text-sm shadow-lg shadow-primary/20 active:scale-95 transition-all">Nova Campanha</button>
+</div>
+</header>
+<!-- Registration Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Registration Form -->
+<section class="lg:col-span-5 space-y-6">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10">
+<h2 class="text-xl font-bold font-headline mb-6">Criar Promoção</h2>
+<form class="space-y-6">
+<!-- Campaign Selection -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Nome da Campanha</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">campaign</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-sm transition-all placeholder:text-outline" placeholder="Promoção de Verão 2024..." type="text"/>
+</div>
+</div>
+<!-- Product Search -->
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Buscar Produto</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-sm transition-all placeholder:text-outline" placeholder="Código ou descrição do produto..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Valor Promocional (R$)</label>
+<input class="w-full px-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Promoção de Verão 2024..." type="number"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Data de Início</label>
+<input class="w-full px-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Promoção de Verão 2024..." type="date"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold text-on-surface-variant px-1">Data de Término</label>
+<input class="w-full px-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Código ou descrição do produto..." type="date"/>
+</div>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full py-4 bg-[#0050C3] text-white font-bold rounded-xl shadow-md hover:shadow-xl transition-all active:scale-[0.98]" type="submit">Cadastrar Promoção</button>
+</div>
+</form>
+</div>
+<!-- Selected Product Preview -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 border-dashed flex items-center justify-center min-h-[140px]">
+<div class="text-center">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">inventory_2</span>
+<p class="text-sm text-on-surface-variant">Selecione um produto para ver os detalhes aqui</p>
+</div>
+</div>
+</section>
+<!-- Right Column: Active Campaigns List -->
+<section class="lg:col-span-7 space-y-6">
+<div class="flex items-center justify-between mb-2">
+<h2 class="text-xl font-bold font-headline">Campanhas Ativas</h2>
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed text-xs font-bold rounded-full">4 Ativas</span>
+</div>
+<div class="space-y-4">
+<!-- Campaign 1 -->
+<details class="group bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 transition-all">
+<summary class="flex items-center gap-4 p-5 cursor-pointer list-none list-inside">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">campaign</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface">Lançamento Temporada de Verão</h3>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-black uppercase tracking-wider rounded-full">EM CURSO</span>
+</div>
+<div class="flex items-center gap-4 text-xs text-on-surface-variant mt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> 12 Oct - 30 Oct</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">inventory</span> 12 Produtos</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 pt-2 border-t border-outline-variant/5">
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg">
+<img alt="Nike Air Max" class="w-10 h-10 rounded object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMyn8acFV4MwNuAZ2Po3j8cEIGh-lJUdeqeikZaxdfgc0AOjHSEHtIBsmXsV7xRzDir2tjZOZlKEWeFwmzrOs6YelB7XvqKwNozpo-C6RWSs_cGqH4CHhYgk1avrpC1YgLIUfriLJ6Sncf8isicYHt3Zeo_rV-CNF3yfPZpNelWohta-wnwI09RmOvJzYOHzbzUElFUNXJSfcQAKQdYRXofSlhTUm0qsuSLew9bp9h7UN2TCiXRQWxRSywlVz_Bc1Qgql8Qf5nR8E"/>
+<div class="flex-grow">
+<p class="text-xs font-bold text-on-surface">Nike Air Max 270</p>
+<p class="text-[10px] text-primary font-bold">R$ 499,90</p>
+</div>
+<div class="flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg">
+<img alt="Beats Studio" class="w-10 h-10 rounded object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKkPfqjavkoIi1Dqh6K9Hn4PTjQvdGaT0lvZc0cC_0IDeJdGEAC-CSnx7Bk1l1UUh6rB_PpCM7-3QnFVYdDs3GppzqFjSI1-UcNR4m1A9hF3vKyE6SNlfFewunagbirxf3oocBOR3Pa175MDN4A9wSCj541B5w_GQtzRFkVcsdwgdJZZPncybejARFQLUX-MLufAfxLRF2EAeX5n3nDPK_ibED9nNUzdSIORNJ-FXyxq1qscBzH7igGgb98gkGVW1nSQD2jPXVZpg"/>
+<div class="flex-grow">
+<p class="text-xs font-bold text-on-surface">Beats Studio Pro</p>
+<p class="text-[10px] text-primary font-bold">R$ 1.200,00</p>
+</div>
+<div class="flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</details>
+<!-- Campaign 2 -->
+<details class="group bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 transition-all">
+<summary class="flex items-center gap-4 p-5 cursor-pointer list-none list-inside">
+<div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">schedule</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-on-surface">Semana de Relógios de Luxo</h3>
+<span class="px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-black uppercase tracking-wider rounded-full">EM BREVE</span>
+</div>
+<div class="flex items-center gap-4 text-xs text-on-surface-variant mt-1">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> 01 Nov - 15 Nov</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">inventory</span> 4 Produtos</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-5 pb-5 pt-2 border-t border-outline-variant/5">
+<div class="space-y-3">
+<div class="flex items-center gap-3 p-3 bg-surface-container-low rounded-lg">
+<img alt="White Watch" class="w-10 h-10 rounded object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHx_FRA1h3U3oA9jTmrveU7p0u2kuhM8rJp7Uap5tb0HavptkXE6GU_fNoJgBp7O7a-Mz6lkW6Nm93Ab2CAFHnMAzo9GrZ4wwcU2mv5qmeE3oFqRdcBi4BorrY_ZCojq_hkZBLFc2ytA8VNJAQLyNTNVK8wEcTOXEDhP097k9V73SKUbOzx2J2xjKfW61-Vo_AAPsEDKFVydXikystZ1phjPqAoIJZbjjvWHHNaS5REUdt_f56QYxOmjgBer0Lk5PslQsTzsAjuU8"/>
+<div class="flex-grow">
+<p class="text-xs font-bold text-on-surface">Minimalist Watch Silver</p>
+<p class="text-[10px] text-primary font-bold">R$ 285,00</p>
+</div>
+<div class="flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 text-error hover:bg-error-container/20 rounded"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</details>
+</div>
+<div class="flex justify-center pt-6">
+<button class="flex items-center gap-2 px-8 py-3 text-sm font-bold text-primary hover:bg-primary-fixed/50 transition-colors rounded-full">Carregar mais campanhas <span class="material-symbols-outlined">keyboard_arrow_down</span></button>
+</div>
+</section>
+</div>
+<!-- Dashboard Analytics -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-primary-container/10 p-6 rounded-xl space-y-2">
+<p class="text-xs font-bold text-primary uppercase tracking-widest">IMPACTO NA RECEITA</p>
+<p class="text-3xl font-black font-headline text-primary">+24.8%</p>
+<p class="text-[10px] text-on-surface-variant">Comparado ao mês passado</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl space-y-2">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">DESCONTOS ATIVOS</p>
+<p class="text-3xl font-black font-headline text-on-surface">112</p>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-blue-100 border-2 border-white shadow-sm"></div>
+<div class="w-6 h-6 rounded-full bg-blue-200 border-2 border-white shadow-sm"></div>
+<div class="w-6 h-6 rounded-full bg-blue-300 border-2 border-white shadow-sm"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl space-y-2">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest">DESCONTO MÉDIO</p>
+<p class="text-3xl font-black font-headline text-on-surface">15%</p>
+<p class="text-[10px] text-on-surface-variant">Otimização sugerida</p>
+</div>
+<div class="bg-tertiary-container text-white p-6 rounded-xl space-y-2">
+<p class="text-xs font-bold text-tertiary-fixed-dim uppercase tracking-widest">EXPIRANDO EM BREVE</p>
+<p class="text-3xl font-black font-headline">03</p>
+<p class="text-[10px] text-tertiary-fixed-dim">Próximas 48 horas</p>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-[#ffffff] h-16 flex justify-around items-center px-4 z-50 border-t border-outline-variant/10">
+<button class="flex flex-col items-center gap-1 text-[#1a1c1c] opacity-70">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Painel</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#1a1c1c] opacity-70">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-bold">Produtos</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#0050C3]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sell</span>
+<span class="text-[10px] font-bold">Promoções</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#1a1c1c] opacity-70">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-[10px] font-bold">Dados</span>
+</button>
+</nav>
+</body></html>

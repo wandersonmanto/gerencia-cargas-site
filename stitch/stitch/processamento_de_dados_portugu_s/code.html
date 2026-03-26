@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "#b9c8d8",
+              "on-primary-fixed-variant": "#0040a0",
+              "error-container": "#ffdad6",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "background": "#f9f9f9",
+              "secondary-fixed-dim": "#bdc4f2",
+              "outline": "#737785",
+              "on-error-container": "#93000a",
+              "inverse-primary": "#b2c5ff",
+              "surface-container": "#eeeeee",
+              "primary": "#003b93",
+              "tertiary-fixed": "#d4e4f4",
+              "surface-variant": "#e2e2e2",
+              "on-surface": "#1a1c1c",
+              "surface-container-highest": "#e2e2e2",
+              "on-tertiary-container": "#c1d1e0",
+              "on-primary-fixed": "#001847",
+              "surface": "#f9f9f9",
+              "secondary-fixed": "#dee0ff",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed": "#0e1d28",
+              "surface-tint": "#1457ca",
+              "on-primary-container": "#bdcdff",
+              "on-surface-variant": "#434653",
+              "tertiary-container": "#4b5a67",
+              "surface-container-low": "#f3f3f3",
+              "surface-dim": "#dadada",
+              "on-error": "#ffffff",
+              "inverse-surface": "#2f3131",
+              "on-tertiary": "#ffffff",
+              "primary-fixed-dim": "#b2c5ff",
+              "secondary": "#555c85",
+              "outline-variant": "#c3c6d6",
+              "primary-container": "#0050c3",
+              "on-tertiary-fixed-variant": "#3a4855",
+              "on-secondary-container": "#505780",
+              "inverse-on-surface": "#f1f1f1",
+              "secondary-container": "#c9cffe",
+              "primary-fixed": "#dae2ff",
+              "on-secondary-fixed": "#11183d",
+              "on-primary": "#ffffff",
+              "on-background": "#1a1c1c",
+              "surface-bright": "#f9f9f9",
+              "tertiary": "#34424f",
+              "on-secondary-fixed-variant": "#3d446b",
+              "on-secondary": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#ffffff] dark:bg-slate-900">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-[#1a1c1c] dark:text-slate-100 tracking-tighter font-headline">Nuvem Atélier</span>
+<div class="hidden md:flex items-center gap-6">
+<nav class="flex gap-6 font-headline font-bold text-sm tracking-tight">
+<a class="text-[#1a1c1c] dark:text-slate-400 opacity-70 hover:bg-[#eeeeee] dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded" href="#">Painel</a>
+<a class="text-[#1a1c1c] dark:text-slate-400 opacity-70 hover:bg-[#eeeeee] dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded" href="#">Produtos</a>
+<a class="text-[#1a1c1c] dark:text-slate-400 opacity-70 hover:bg-[#eeeeee] dark:hover:bg-slate-800 transition-colors px-2 py-1 rounded" href="#">Importação</a>
+<a class="text-[#0050C3] dark:text-blue-400 font-bold border-b-2 border-[#0050C3] px-2 py-1" href="#">Processamento de Dados</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-[#eeeeee] dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[#1a1c1c] dark:text-slate-400">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#eeeeee] dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[#1a1c1c] dark:text-slate-400">help</span>
+</button>
+<button class="p-2 rounded-full hover:bg-[#eeeeee] dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[#1a1c1c] dark:text-slate-400">settings</span>
+</button>
+</div>
+<img class="w-8 h-8 rounded-full border border-outline-variant" data-alt="User profile photo avatar circular" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWlQIHT_koZ9BAXbS_jOuNee8y9xPQ9OX2VNvd-JA77X70xxjRI-pBwj0cWzR0HurVdUTomSqrDCU8EJOdWBctPoee3SKsilHkW4RHtxP3Oyi3dMdVgSZUUnHe0BJxaDRDEaBl10KILzFxoqxNjWduqhVXM-W4-benpBSb3fZ9Kq2Gbw4EV9c034gIITTEGP53AIiSI0IIvOJ7AJBLr7OR4KueF8_LA4Z9bsb4-rzuSuFqoUHIqbu26BuLmufCg_UGGhLufM1G9TQ"/>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full hidden md:flex flex-col p-4 space-y-2 bg-[#eeeeee] dark:bg-slate-950 w-64 pt-20">
+<div class="mb-8 px-2">
+<h2 class="font-headline font-bold text-lg text-[#1a1c1c] dark:text-white">Commerce Engine</h2>
+<p class="text-xs text-outline font-medium">Management Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] hover:bg-[#f9f9f9]/50 dark:hover:bg-slate-900 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Painel</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] hover:bg-[#f9f9f9]/50 dark:hover:bg-slate-900 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">shopping_bag</span>
+<span>Produtos</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] hover:bg-[#f9f9f9]/50 dark:hover:bg-slate-900 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">cloud_upload</span>
+<span>Importação</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] hover:bg-[#f9f9f9]/50 dark:hover:bg-slate-900 transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">sell</span>
+<span>Promoções</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-semibold bg-[#ffffff] dark:bg-slate-800 text-[#0050C3] dark:text-blue-300 rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Processamento de Dados</span>
+</a>
+</nav>
+<div class="pt-4 mt-4 border-t border-outline-variant/20 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#1a1c1c] dark:text-slate-400 hover:text-[#0050C3] rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">contact_support</span>
+<span>Suporte</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-[#1a1c1c] dark:text-slate-400 hover:text-error rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">logout</span>
+<span>Sair</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-12 px-8 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12">
+<h1 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight mb-2">Processamento de Dados e Exportação</h1>
+<p class="text-on-surface-variant max-w-2xl leading-relaxed">Gerencie e execute fluxos de integração de dados entre canais de venda e ferramentas administrativas com precisão editorial.</p>
+</div>
+<!-- Bento Grid Main Actions -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Action Card 1 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-xl p-8 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-12 -mt-12 group-hover:scale-110 transition-transform"></div>
+<div class="relative z-10 h-full flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-2xl">sync_alt</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 pr-4 leading-snug">Gerar Atualização de Estoque/Site</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-1">Sincronize inventário em tempo real com sua plataforma de e-commerce.</p>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-3 rounded-full font-bold flex items-center justify-center gap-2 active:scale-95 duration-150 ease-in-out"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+<!-- Action Card 2 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-xl p-8 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full -mr-12 -mt-12 group-hover:scale-110 transition-transform"></div>
+<div class="relative z-10 h-full flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-2xl">point_of_sale</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 pr-4 leading-snug">Gerar Importação para PDV</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-1">Prepare pacotes de dados formatados para sistemas de frente de caixa.</p>
+<div class="flex flex-col gap-2">
+<button class="w-full border-2 border-primary text-primary hover:bg-primary/5 py-2 rounded-full text-sm font-bold flex items-center justify-center gap-2 active:scale-95 duration-150 ease-in-out"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+</div>
+<!-- Action Card 3 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-xl p-8 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-bl-full -mr-12 -mt-12 group-hover:scale-110 transition-transform"></div>
+<div class="relative z-10 h-full flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary text-2xl">campaign</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 pr-4 leading-snug">Gerar Lista de Promoções Cadastradas</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-1">Relatório completo de campanhas ativas e agendadas para auditoria.</p>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-3 rounded-full font-bold flex items-center justify-center gap-2 active:scale-95 duration-150 ease-in-out"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+<!-- Action Card 4 -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-xl p-8 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-12 -mt-12 group-hover:scale-110 transition-transform"></div>
+<div class="relative z-10 h-full flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-2xl">local_shipping</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 pr-4 leading-snug">Gerar importação para PDV com frete</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-1">Exportação completa incluindo tabelas de frete e regras de entrega.</p>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-3 rounded-full font-bold flex items-center justify-center gap-2 active:scale-95 duration-150 ease-in-out"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+<!-- Action Card 5 - New Promotion Import -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-xl p-8 transition-all hover:shadow-xl hover:shadow-primary/5">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-bl-full -mr-12 -mt-12 group-hover:scale-110 transition-transform"></div>
+<div class="relative z-10 h-full flex flex-col">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-2xl">local_offer</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 pr-4 leading-snug">Gerar Importação de promoção para o PDV</h3>
+<p class="text-sm text-on-surface-variant mb-8 flex-1">Sincronize campanhas promocionais e descontos diretamente com os terminais de venda.</p>
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-3 rounded-full font-bold flex items-center justify-center gap-2 active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX
+    </button>
+</div>
+</div></div>
+<!-- Activity Log Section -->
+<div class="bg-surface-container-lowest rounded-xl p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="font-headline font-bold text-2xl text-on-surface">Histórico Recente</h2>
+<p class="text-sm text-on-surface-variant">Log de atividades e exportações processadas</p>
+</div>
+<button class="text-primary font-bold text-sm flex items-center gap-1 hover:underline"><span class="material-symbols-outlined text-lg">table_chart</span> Ver histórico completo</button>
+</div>
+<div class="space-y-4">
+<!-- Log Item 1 -->
+<div class="flex items-center gap-6 p-4 bg-surface hover:bg-primary-fixed/30 transition-colors rounded-lg group">
+<div class="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-on-surface">Atualização de Estoque Site - <span class="text-on-surface-variant font-normal">v24.01.12</span></p>
+<p class="text-xs text-outline uppercase tracking-wider font-bold">Hoje às 14:35 • 1.240 itens processados</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-xs font-bold uppercase">COMPLETO</span>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="flex items-center gap-6 p-4 bg-surface hover:bg-primary-fixed/30 transition-colors rounded-lg">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-on-surface">Lista de Promoções Cadastradas - <span class="text-on-surface-variant font-normal">Jan_Campaigns</span></p>
+<p class="text-xs text-outline uppercase tracking-wider font-bold">Ontem às 09:12 • 42 campanhas</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-xs font-bold uppercase">COMPLETO</span>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+<!-- Log Item 3 -->
+<div class="flex items-center gap-6 p-4 bg-surface hover:bg-primary-fixed/30 transition-colors rounded-lg opacity-80">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-error">error</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-on-surface">Importação para PDV - <span class="text-on-surface-variant font-normal">Store_A_Sync</span></p>
+<p class="text-xs text-outline uppercase tracking-wider font-bold">12 Jan às 18:20 • Erro de conexão com servidor</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-xs font-bold uppercase">FALHOU</span>
+<button class="p-2 text-primary hover:text-primary-container transition-colors"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+<!-- Log Item 4 -->
+<div class="flex items-center gap-6 p-4 bg-surface hover:bg-primary-fixed/30 transition-colors rounded-lg">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">history</span>
+</div>
+<div class="flex-1">
+<p class="font-semibold text-on-surface">Atualização de Estoque Site - <span class="text-on-surface-variant font-normal">v24.01.10</span></p>
+<p class="text-xs text-outline uppercase tracking-wider font-bold">11 Jan às 10:45 • 1.198 itens processados</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-xs font-bold uppercase">COMPLETO</span>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">table_chart</span> Exportar XLSX</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar for Mobile -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container-lowest h-16 flex items-center justify-around z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-70" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Painel</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-70" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Prod</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Dados</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-70" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Promo</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant opacity-70" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Config</span>
+</a>
+</nav>
+</body></html>
