@@ -1,1 +1,24 @@
+# Dependencies
 node_modules
+
+# Environment variables — NEVER commit credentials!
+.env
+.env.local
+.env.*.local
+
+# Build output
+dist
+dist-ssr
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+*.log
+npm-debug.log*
