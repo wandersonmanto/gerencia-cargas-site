@@ -5,11 +5,11 @@ import { useEffect } from 'react'
 import { useAuthStore } from './store/authStore'
 import { PrivateRoute, PublicRoute } from './routes/AuthRoutes'
 import { LoginPage } from './pages/LoginPage'
+import { ImportacaoPage } from './pages/ImportacaoPage'
+import { ProdutosPage } from './pages/ProdutosPage'
 import {
   DashboardPage,
-  ProdutosPage,
   AuditoriaPage,
-  ImportacaoPage,
   PromocoesPage,
   ProcessamentoPage,
 } from './pages/PlaceholderPages'

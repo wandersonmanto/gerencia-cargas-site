@@ -27,15 +27,7 @@ export function DashboardPage() {
   )
 }
 
-export function ProdutosPage() {
-  return (
-    <ComingSoonPage
-      title="Produtos e Inventário"
-      description="Gerencie seu catálogo, níveis de estoque e preços em todos os canais."
-      icon="shopping_bag"
-    />
-  )
-}
+
 
 export function AuditoriaPage() {
   return (
@@ -47,15 +39,7 @@ export function AuditoriaPage() {
   )
 }
 
-export function ImportacaoPage() {
-  return (
-    <ComingSoonPage
-      title="Importar Dados"
-      description="Atualize seu catálogo de produtos e níveis de estoque em massa."
-      icon="cloud_upload"
-    />
-  )
-}
+
 
 export function PromocoesPage() {
   return (

@@ -3,9 +3,9 @@ import { useAuthStore } from '../../store/authStore'
 
 const navItems = [
   { to: '/dashboard', icon: 'dashboard', label: 'Dashboard' },
+  { to: '/importacao', icon: 'cloud_upload', label: 'Importação' },
   { to: '/produtos', icon: 'shopping_bag', label: 'Produtos' },
   { to: '/auditoria', icon: 'inventory_2', label: 'Auditoria' },
-  { to: '/importacao', icon: 'cloud_upload', label: 'Importação' },
   { to: '/promocoes', icon: 'sell', label: 'Promoções' },
   { to: '/processamento', icon: 'analytics', label: 'Processamento' },
 ]
