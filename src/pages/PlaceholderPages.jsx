@@ -27,18 +27,7 @@ export function DashboardPage() {
   )
 }
 
-
-
-export function AuditoriaPage() {
-  return (
-    <ComingSoonPage
-      title="Auditoria de Estoque"
-      description="Conciliação automática entre estoque físico e catálogo digital."
-      icon="inventory_2"
-    />
-  )
-}
-
+// Removed AuditoriaPage as it now has its own page
 
 
 export function PromocoesPage() {

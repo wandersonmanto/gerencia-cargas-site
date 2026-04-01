@@ -7,9 +7,9 @@ import { PrivateRoute, PublicRoute } from './routes/AuthRoutes'
 import { LoginPage } from './pages/LoginPage'
 import { ImportacaoPage } from './pages/ImportacaoPage'
 import { ProdutosPage } from './pages/ProdutosPage'
+import { AuditoriaPage } from './pages/AuditoriaPage'
 import {
   DashboardPage,
-  AuditoriaPage,
   PromocoesPage,
   ProcessamentoPage,
 } from './pages/PlaceholderPages'

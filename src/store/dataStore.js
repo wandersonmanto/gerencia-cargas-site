@@ -124,6 +124,63 @@ export const useDataStore = create(
       },
 
       // ─────────────────────────────────
+      // Auditoria: Produtos no Estoque NÂO Cadastrados no Site
+      // ─────────────────────────────────
+      getProdutosNaoCadastrados: () => {
+        const { produtos, estoqueFilial } = get()
+        
+        // Agrupar estoque físico por SKU/Código de barras
+        const estoqueMap = {}
+        for (const item of estoqueFilial) {
+          const key = item.sku || item.codigo_barras || item.produto_nome
+          if (!key) continue
+          
+          if (!estoqueMap[key]) {
+             estoqueMap[key] = {
+               sku: item.sku,
+               codigo_barras: item.codigo_barras,
+               nome: item.produto_nome,
+               quantidade: 0,
+               custo_unitario: item.custo_medio,
+               departamento: item.departamento,
+               secao: item.secao,
+             }
+          }
+          estoqueMap[key].quantidade += item.disponivel
+        }
+
+        const ausentes = []
+        for (const [key, itemEstoque] of Object.entries(estoqueMap)) {
+           // Skip if zero available
+           if (itemEstoque.quantidade <= 0) continue
+
+           // Check if it exists in 'produtos' string matching
+           const existe = produtos.some(p => {
+              const p_sku = p.sku ? String(p.sku).trim().replace(/^0+/, '') : ''
+              const p_ean = p.codigo_barras ? String(p.codigo_barras).trim().replace(/^0+/, '') : ''
+              
+              const e_sku = itemEstoque.sku ? String(itemEstoque.sku).trim().replace(/^0+/, '') : ''
+              const e_ean = itemEstoque.codigo_barras ? String(itemEstoque.codigo_barras).trim().replace(/^0+/, '') : ''
+              
+              return (p_sku && e_sku && p_sku === e_sku) || 
+                     (p_ean && e_ean && p_ean === e_ean) ||
+                     (p_ean && e_sku && p_ean === e_sku) ||
+                     (p_sku && e_ean && p_sku === e_ean)
+           })
+
+           if (!existe) {
+             ausentes.push({
+               ...itemEstoque,
+               valor_total: itemEstoque.quantidade * itemEstoque.custo_unitario
+             })
+           }
+        }
+
+        // Ordena por quantidade (Maior Estoque default)
+        return ausentes.sort((a, b) => b.quantidade - a.quantidade)
+      },
+
+      // ─────────────────────────────────
       // Limpar dados
       // ─────────────────────────────────
       limparProdutos: () => set({ produtos: [], estoqueFilial: [] }),
@@ -140,3 +197,4 @@ export const useDataStore = create(
     }
   )
 )
+

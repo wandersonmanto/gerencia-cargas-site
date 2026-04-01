@@ -93,22 +93,40 @@ export async function parseEstoqueXLSX(file) {
       const filial = String(row[1] ?? '').trim()
       return filial && filial !== 'Filial' && !filial.toUpperCase().startsWith('TOTAL')
     })
-    .map((row, index) => ({
-      _id: index,
-      filial: String(row[1] ?? '').trim(),
-      departamento: String(row[2] ?? '').trim(),
-      secao: String(row[3] ?? '').trim(),
-      produto_nome: String(row[4] ?? '').trim(),
-      disponivel: parseInt(row[5] ?? 0, 10) || 0,
-      reservada: parseInt(row[6] ?? 0, 10) || 0,
-      total_estoque: parseInt(row[7] ?? 0, 10) || 0,
-      custo_medio: parseFloat(row[8] ?? 0) || 0,
-      custo_total_disponivel: parseFloat(row[9] ?? 0) || 0,
-      custo_total_reservado: parseFloat(row[10] ?? 0) || 0,
-      codigo_barras: String(row[12] ?? '').trim(),
-      prod_com_estoque: parseInt(row[13] ?? 0, 10) || 0,
-      prod_sem_estoque: parseInt(row[14] ?? 0, 10) || 0,
-    }))
+    .map((row, index) => {
+      const rawProduto = String(row[4] ?? '').trim()
+      let sku = ''
+      let produto_nome = rawProduto
+      const dashMatch = rawProduto.match(/^([a-zA-Z0-9]+)\s*[-–—]\s*(.+)$/)
+      if (dashMatch) {
+        sku = dashMatch[1].trim()
+        produto_nome = dashMatch[2].trim()
+      } else {
+        const dashIndex = rawProduto.indexOf('-')
+        if (dashIndex > 0) {
+           sku = rawProduto.substring(0, dashIndex).trim()
+           produto_nome = rawProduto.substring(dashIndex + 1).trim()
+        }
+      }
+
+      return {
+        _id: index,
+        filial: String(row[1] ?? '').trim(),
+        departamento: String(row[2] ?? '').trim(),
+        secao: String(row[3] ?? '').trim(),
+        sku,
+        produto_nome,
+        disponivel: parseInt(row[5] ?? 0, 10) || 0,
+        reservada: parseInt(row[6] ?? 0, 10) || 0,
+        total_estoque: parseInt(row[7] ?? 0, 10) || 0,
+        custo_medio: parseFloat(row[8] ?? 0) || 0,
+        custo_total_disponivel: parseFloat(row[9] ?? 0) || 0,
+        custo_total_reservado: parseFloat(row[10] ?? 0) || 0,
+        codigo_barras_old: String(row[12] ?? '').trim(), // antigo
+        codigo_barras: String(row[13] ?? '').trim(), // O EAN real segundo o usuário está na coluna 13 
+        prod_sem_estoque: parseInt(row[14] ?? 0, 10) || 0,
+      }
+    })
 
   return { itens, total: itens.length }
 }
