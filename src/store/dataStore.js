@@ -17,6 +17,15 @@ const estado_inicial = {
   produtos: [],           // produtos do site (Tiendanube CSV)
   estoqueFilial: [],      // itens de estoque por filial (XLSX)
 
+  // Tabelas
+  tabelaFrete: [
+    { id: 1, min: 50.00, max: 150.00, frete: 5.00, pctFaixa1: 10, pctFaixa2: 3 },
+    { id: 2, min: 151.00, max: 500.00, frete: 12.00, pctFaixa1: 8, pctFaixa2: 2 },
+    { id: 3, min: 501.00, max: 1500.00, frete: 25.00, pctFaixa1: 5, pctFaixa2: 2 },
+    { id: 4, min: 1501.00, max: 5000.00, frete: 50.00, pctFaixa1: 3, pctFaixa2: 1 },
+    { id: 5, min: 5001.00, max: 10000.00, frete: 100.00, pctFaixa1: 2, pctFaixa2: 1 }
+  ],
+
   // Metadados de importação
   importacoes: [],        // histórico [{tipo, arquivo, total, erros, data}]
 
@@ -185,14 +194,23 @@ export const useDataStore = create(
       // ─────────────────────────────────
       limparProdutos: () => set({ produtos: [], estoqueFilial: [] }),
       limparHistorico: () => set({ importacoes: [] }),
+      
+      // ─────────────────────────────────
+      // Tabela de Fretes
+      // ─────────────────────────────────
+      setTabelaFrete: (novaTabela) => set({ tabelaFrete: novaTabela }),
     }),
     {
       name: 'gerencia-cargas-data',
-      // só persiste os dados, não os estados de loading
+      // só persiste os dados limpos, evite o '__raw' gigantesco!
       partialize: (s) => ({
-        produtos: s.produtos,
+        produtos: s.produtos.map(p => {
+          const { __raw, ...rest } = p
+          return rest
+        }),
         estoqueFilial: s.estoqueFilial,
-        importacoes: s.importacoes,
+        tabelaFrete: s.tabelaFrete,
+        importacoes: s.importacoes.slice(0, 5), // Limita também o histórico
       }),
     }
   )

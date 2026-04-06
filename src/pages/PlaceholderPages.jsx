@@ -40,12 +40,3 @@ export function PromocoesPage() {
   )
 }
 
-export function ProcessamentoPage() {
-  return (
-    <ComingSoonPage
-      title="Processamento de Dados"
-      description="Gerencie fluxos de integração de dados entre canais de venda."
-      icon="analytics"
-    />
-  )
-}

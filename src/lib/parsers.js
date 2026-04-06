@@ -36,6 +36,7 @@ export function parseTiendanubeCSV(file) {
             variacao3_nome: row['Nome da variação 3']?.trim() ?? '',
             variacao3_valor: row['Valor da variação 3']?.trim() ?? '',
             preco: parseValorMonetario(row['Preço'] ?? row['Preco'] ?? ''),
+            preco_promocional: parseValorMonetario(row['Preço promocional'] ?? row['Preco promocional'] ?? ''),
             preco_custo: parseValorMonetario(row['Custo'] ?? ''),
             codigo_barras: row['Código de barras']?.trim() ?? '',
             sku: row['SKU']?.trim() ?? '',
@@ -44,7 +45,12 @@ export function parseTiendanubeCSV(file) {
             largura_cm: parseFloat(row['Largura (cm)'] ?? '0') || 0,
             altura_cm: parseFloat(row['Altura (cm)'] ?? '0') || 0,
             profundidade_cm: parseFloat(row['Profundidade (cm)'] ?? '0') || 0,
-            exibir_na_loja: (row['Exibir na loja'] ?? '').toUpperCase() === 'SIM',
+            exibir_na_loja: (row['Exibir na loja'] ?? '').toUpperCase() === 'SIM' ? 'SIM' : 'NÃO',
+            frete_gratis: row['Frete grátis']?.trim() ?? row['Frete gratis']?.trim() ?? 'NÃO',
+            tags: row['Tags']?.trim() ?? '',
+            titulo_seo: row['Título para SEO']?.trim() ?? row['Titulo para SEO']?.trim() ?? '',
+            descricao_seo: row['Descrição para SEO']?.trim() ?? row['Descricao para SEO']?.trim() ?? '',
+            produto_fisico: row['Produto Físico']?.trim() ?? row['Produto Fisico']?.trim() ?? 'SIM',
             sexo: row['Sexo']?.trim() ?? '',
             faixa_etaria: row['Faixa etária']?.trim() ?? row['Faixa etaria']?.trim() ?? '',
             marca: row['Marca']?.trim() ?? '',
@@ -59,7 +65,7 @@ export function parseTiendanubeCSV(file) {
                 quantidade: parseInt(v ?? '0', 10) || 0,
               })),
             status: 'ativo',
-
+            __raw: row, // Guarda o registro original inteiro
           }))
         resolve({ produtos, total: produtos.length, erros: errors.length })
       },
@@ -135,18 +141,39 @@ export async function parseEstoqueXLSX(file) {
 // 3. Cruzar estoque com produtos (por código de barras)
 // ─────────────────────────────────────────────────────────────
 export function cruzarEstoqueComProdutos(produtos, estoqueItens) {
-  // Monta índice: código_barras → total_estoque acumulado por produto
-  const estoqueMap = {}
-  for (const item of estoqueItens) {
-    const ean = item.codigo_barras
-    if (!ean) continue
-    estoqueMap[ean] = (estoqueMap[ean] ?? 0) + item.disponivel
-  }
-
-  return produtos.map((p) => ({
-    ...p,
-    estoque: estoqueMap[p.codigo_barras] ?? p.estoque,
+  // Prepara a lista sintética de estoque removendo zeros à esquerda
+  const estoqueList = estoqueItens.map((item) => ({
+    ean: item.codigo_barras ? String(item.codigo_barras).trim().replace(/^0+/, '') : null,
+    sku: item.sku ? String(item.sku).trim().replace(/^0+/, '') : null,
+    disponivel: item.disponivel || 0,
   }))
+
+  return produtos.map((p) => {
+    let novoEstoque = 0
+    let encontrouMatch = false
+
+    const p_ean = p.codigo_barras ? String(p.codigo_barras).trim().replace(/^0+/, '') : null
+    const p_sku = p.sku ? String(p.sku).trim().replace(/^0+/, '') : null
+
+    for (const item of estoqueList) {
+      const matchEanEan = p_ean && item.ean && p_ean === item.ean
+      const matchSkuSku = p_sku && item.sku && p_sku === item.sku
+      const matchEanSku = p_ean && item.sku && p_ean === item.sku
+      const matchSkuEan = p_sku && item.ean && p_sku === item.ean
+
+      if (matchEanEan || matchSkuSku || matchEanSku || matchSkuEan) {
+        novoEstoque += item.disponivel
+        encontrouMatch = true
+      }
+    }
+
+    return {
+      ...p,
+      // Caso o valor seja diferente/encontrado no estoque físico, atualiza.
+      // Se não encontrou match físico, presera o estoque original do Nuvemshop.
+      estoque: encontrouMatch ? novoEstoque : p.estoque,
+    }
+  })
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -154,11 +181,25 @@ export function cruzarEstoqueComProdutos(produtos, estoqueItens) {
 // ─────────────────────────────────────────────────────────────
 function parseValorMonetario(str) {
   if (!str) return 0
-  // Remove R$, espaços; trata vírgula como decimal e ponto de milhar
+  // Remove R$, espaços
   const s = String(str).replace(/R\$\s*/g, '').trim()
-  // Se tem vírgula, assume formato BR: 1.234,56
-  if (s.includes(',')) {
-    return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0
+  
+  const lastComma = s.lastIndexOf(',')
+  const lastDot = s.lastIndexOf('.')
+  
+  if (lastComma > -1 && lastDot > -1) {
+    if (lastDot > lastComma) {
+      // US format: 1,234.56 -> remove vírgula
+      return parseFloat(s.replace(/,/g, '')) || 0
+    } else {
+      // BR format: 1.234,56 -> remove ponto, troca vírgula por ponto
+      return parseFloat(s.replace(/\./g, '').replace(',', '.')) || 0
+    }
+  } else if (lastComma > -1) {
+    // Apenas vírgula: 1234,56 -> troca por ponto
+    return parseFloat(s.replace(',', '.')) || 0
   }
+  
+  // Apenas ponto ou sem separador
   return parseFloat(s) || 0
 }

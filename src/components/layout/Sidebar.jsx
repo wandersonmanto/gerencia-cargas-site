@@ -8,6 +8,7 @@ const navItems = [
   { to: '/auditoria', icon: 'inventory_2', label: 'Auditoria' },
   { to: '/promocoes', icon: 'sell', label: 'Promoções' },
   { to: '/processamento', icon: 'analytics', label: 'Processamento' },
+  { to: '/fretes', icon: 'local_shipping', label: 'Tabela Fretes' },
 ]
 
 export function Sidebar() {

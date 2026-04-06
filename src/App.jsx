@@ -8,10 +8,11 @@ import { LoginPage } from './pages/LoginPage'
 import { ImportacaoPage } from './pages/ImportacaoPage'
 import { ProdutosPage } from './pages/ProdutosPage'
 import { AuditoriaPage } from './pages/AuditoriaPage'
+import { ProcessamentoPage } from './pages/ProcessamentoPage'
+import { TabelaFretesPage } from './pages/TabelaFretesPage'
 import {
   DashboardPage,
   PromocoesPage,
-  ProcessamentoPage,
 } from './pages/PlaceholderPages'
 
 const queryClient = new QueryClient({
@@ -52,6 +53,7 @@ export default function App() {
             <Route path="/importacao" element={<ImportacaoPage />} />
             <Route path="/promocoes" element={<PromocoesPage />} />
             <Route path="/processamento" element={<ProcessamentoPage />} />
+            <Route path="/fretes" element={<TabelaFretesPage />} />
           </Route>
 
           {/* Default redirect */}
